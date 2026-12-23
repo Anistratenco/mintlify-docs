@@ -3,7 +3,21 @@ title: Eye local automation
 description: Control tracking and dashboard widgets from a terminal or MCP client.
 ---
 
-Eye sits in the macOS menu bar. Use Live for camera tracking and Today for your widgets, blink history, focus timer, and breathing sessions. Eye can remind you to blink and apply display profiles. An agent on the same Mac can read saved statistics and control tracking, widgets, focus, and display profiles.
+Use a local agent to arrange Today, set a focus timer or change a display profile. Eye must be running on the same Mac.
+
+## Copy prompt for my agent
+
+After [connecting Eye](#connect), copy this prompt into your agent. Replace Breathe with the widget you want. Your agent may send tool results to its provider. Check its privacy settings first.
+
+```text Copy prompt for my agent
+Use the Eye tools on this Mac to add Breathe to Today.
+Check the widget catalog and my current layout first.
+If Breathe is already there, leave it in place.
+Otherwise, show me where it will fit and ask before making changes.
+Leave my other widgets, tracking and permissions alone.
+If a tool is unavailable or changes are disabled, stop and tell me.
+After adding the widget, verify the layout and tell me what changed.
+```
 
 ## Connect
 
