@@ -1,30 +1,31 @@
 ---
 title: Camera and tracking
-description: Choose a camera, recover a usable view and control when Eye tracks.
+description: Choose the camera Eye uses, check both eyelids in Live and troubleshoot missed blinks.
 icon: camera
 ---
 
 ## Choose the camera
 
-In **Settings → General → Tracking**, use **Camera** to select a connected camera or choose **Automatic**. If macOS denied access, open **System Settings → Privacy & Security → Camera**, enable Eye if listed, then reopen Eye if macOS asks you to. The camera setting and the macOS permission are separate.
+Open **Settings → General → Tracking → Camera**. Leave **Automatic** selected if you use one camera. If you switch between a laptop and a monitor, select the camera facing your usual seat. Check the selection again when you disconnect the monitor.
 
-Open **Live** while seated the way you normally work. Keep both eyes in view and use even front lighting. If readings disappear, check for backlight, glare, a blocked camera or another app using the selected camera. Resolve camera and framing problems before adjusting **Blink sensitivity**. Raising it can pick up smaller eyelid movements, so change it a little at a time and check several natural blinks in Live.
+If you declined the permission prompt, open **System Settings → Privacy & Security → Camera** and enable Eye. Reopen Eye if macOS asks. Choosing a camera in Eye cannot grant permission in macOS.
 
 ## Read the tracking state
 
-A visible face does not guarantee usable eye measurements. Live can go quiet while the camera starts, the eyes leave view or the readings are unusable. A missing observation means Eye has no usable value for that interval. Compare the **Tracking coverage** card with daily counts before drawing conclusions about a quiet day.
+<AccordionGroup>
+  <Accordion title="The camera stays off">
+    Check for a manual pause, then look at **General → When to track**. If you just unplugged your Mac, check **On battery** before changing camera permissions. See [power and schedule rules](/schedules).
+  </Accordion>
+  <Accordion title="The camera is on but readings disappear">
+    Open **Live**. Face the selected camera, uncover the lens and move a bright light behind the screen instead of behind your head. Check both eye readings as you look at each monitor. A gap means Eye could not use that interval.
+  </Accordion>
+  <Accordion title="Eye opening changes but blinks are missed">
+    Watch several natural blinks. If both eye readings are steady between blinks, adjust **Blink sensitivity** in small steps. Higher sensitivity can pick up smaller movements. Check that looking down to read does not add extra blinks.
+  </Accordion>
+</AccordionGroup>
 
-**Tracking issue alerts** can sound when a camera, face or tracking delay issue persists. They use the reminder sound setting. Check the visible state in Live first so you can tell which condition needs attention.
+**Tracking issue alerts** can sound after a camera, face or delay issue lasts two seconds. Enable the reminder sound first. Alerts are limited to one every 30 seconds. Check Live while the issue is happening to see which part of tracking needs attention.
 
 ## Choose when it runs
 
-<Steps>
-  <Step title="Choose the power conditions">
-    Open **Settings → General → When to track**. Enable **On AC power**, **On battery** or both. Set the minimum battery level if Eye can run on battery.
-  </Step>
-  <Step title="Set hours and apply">
-    Turn on **Limit to certain hours** to choose days and hours in your Mac’s local time. Choose **All day** where needed and select **Apply** to save. If another change was saved while you were editing, use **Reload rules** and review the current schedule before applying.
-  </Step>
-</Steps>
-
-For a one time pause, select a **Pause duration** in General and choose **Pause now**. Choose **Until I resume** to resume manually. After any pause, Eye still follows the saved power and weekly rules.
+Use **Settings → General → When to track** for recurring hours. For a single call, choose a **Pause duration** and select **Pause now**. Pausing turns off Eye’s camera and stops its active time measurement. [See how pauses interact with power rules](/schedules#pause-once).

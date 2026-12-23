@@ -1,27 +1,33 @@
 ---
-title: Customize widgets and Eye Island
-description: Add, resize and reorder cards in Eye, then choose what appears on your desktop.
+title: Customize your widgets
+description: Arrange Today and Live, save a layout and check what the macOS desktop can show.
 icon: layout-grid
 ---
 
 ## Edit the dashboard
 
 <Steps>
-  <Step title="Open the layout editor">
-    In **Today** or **Live**, select the pencil labelled **Edit widgets**. Select the grid button labelled **Open widget gallery** to browse or search **Widgets**.
+  <Step title="Open the editor">
+    In **Today** or **Live**, select the pencil labelled **Edit widgets**. Browse the gallery or search for a widget by name.
   </Step>
-  <Step title="Place and size a card">
-    Add a card, drag it to the position you want and use its resize control if the card offers one. The grid resolves collisions with nearby cards.
+  <Step title="Place a widget">
+    Drag the widget into the grid. Use its resize control if available. Check the surrounding cards after you drop it, since Eye can move a neighbor to make room.
   </Step>
-  <Step title="Keep or discard the layout">
-    Select **Done** to save. Choose **Cancel** to discard the draft. Escape closes the gallery first if it’s open.
+  <Step title="Review the layout">
+    Choose **Done** to save or **Cancel** to discard the draft. If the gallery is open, Escape closes it first.
   </Step>
 </Steps>
 
-Keep primary readings where you glance first. For example, pair **Blinks today** with **Tracking coverage**, or put **Eye opening** beside the camera timing measurements in Live. A graph and a count answer different questions, so choose the smallest size that still shows the detail you need.
+## Pair readings that answer one question
 
-## Desktop widgets and Eye Island
+In **Today**, place **Blinks today** beside **Tracking coverage**. If the count looks unusually low, you can see whether Eye observed less of the day. Give a trend chart more space if you need to distinguish a short gap from a low reading.
 
-For builds with the macOS widgets registered, open **Edit Widgets** from the desktop or Notification Center, find Eye and choose a size. Desktop widgets use a local snapshot of today’s blink count and tracked time, or the recent blink-rate trend. They update separately from the Live dashboard and may show the last delivered snapshot.
+In **Live**, place **Eye opening** near **Head angles**. Turn toward your other monitor. If the eyelid traces disappear at a particular angle, adjust the camera before changing blink sensitivity.
 
-In **Settings → General → Show Eye Island**, choose **During reminders**, **Always** or **Off**. In **Appearance**, use **Glass clarity** for the Island and **Reduce transparency** for opaque Eye surfaces. Use **Follow macOS**, **Light** or **Dark** to select the app theme. **Text size** requires macOS 26 or later.
+For a layout you want to reproduce, the [local automation guide](/local-automation#copy-prompt-for-my-agent) includes a prompt that checks the existing layout before adding a widget.
+
+## Desktop widgets
+
+If your build includes desktop widgets, open **Edit Widgets** on the Mac desktop or in Notification Center. Search for Eye and choose a size. Editing the desktop leaves the layout inside Eye alone.
+
+Desktop widgets use a [local snapshot](/privacy-and-history#desktop-widgets). Check Today for a recent total and Live for a reading that changes as you blink. If you need larger labels inside Eye, adjust [text size](/display#adjust-text-and-color).

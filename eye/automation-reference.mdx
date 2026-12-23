@@ -1,0 +1,75 @@
+---
+title: Local API reference
+description: Match CLI operations to MCP tools, interpret results and recover safely from failed writes.
+icon: code
+---
+
+Use [the connection guide](/local-automation#connect) to enable local access. Run `"$EYE" --cli tools` for the installed schemas. The CLI uses the operation name without the MCP prefix. For example, `eye_eyeScores` corresponds to `eyeScores`.
+
+## Read tracking and scores
+
+`eye_status` reports tracking phase, sensitivity and pauses. `eye_statistics` returns saved personal aggregates. `eye_eyeScores` returns experimental estimates on a scale from 0 to 100.
+
+```sh
+"$EYE" --cli status
+"$EYE" --cli statistics
+"$EYE" --cli eyeScores
+```
+
+Keep `model`, `experimental` and `validMinutes` with the score values. The five keys are `stress`, `strain`, `load`, `health` and `longevity`. A `null` value means unavailable. Preserve it when exporting data and check the model before comparing readings across builds. [How Eye scores work](/scores) explains the time windows.
+
+## Check timing and usage
+
+`eye_performance` reports recent percentiles and sample coverage from frame capture to handling. That interval ends before dashboard rendering and screen presentation. It cannot measure the full delay you see on screen.
+
+`eye_apiUsage` counts calls and refused writes by operation since the app launched. It excludes arguments and account identifiers.
+
+## Control tracking
+
+`eye_tracking` accepts `pause` with an optional `minutes` value from 1 to 1440. Omitting it pauses until manual resumption. Use `resume` to clear that pause. The `sensitivity` command takes a number from 0 to 1.
+
+`schedulePause` requires `pauseWindow.start` and `pauseWindow.end` in Unix seconds. The start must precede the end and the end must be in the future. Only the start boundary is included. `cancelScheduledPause` removes that window.
+
+## Replace a schedule
+
+`eye_trackingSchedule` returns the complete rules. `eye_setTrackingSchedule` requires the complete object under `trackingSchedule`. Keep the version returned by the app. The outer response version and the schedule version are separate.
+
+`weekdays` uses 1 for Sunday through 7 for Saturday. `startMinute` and `endMinute` count from midnight, so 09:00 is 540 and 18:00 is 1080. Version 2 can include `dailyHours` keyed by weekday. Days without an override use the shared hours. Preserve `pauseWindow` unless you intend to remove it.
+
+## Edit a dashboard
+
+`eye_widgets` returns `catalog`, `today` and `live`. The `today` array also holds Progress entries. `eye_editWidget` accepts `add`, `place` or `remove` for `today`, `progress` or `live`. For a Progress edit, use the full Today array as `expectedLayout`.
+
+Columns run from 0 to 4 and rows from 0 to 99. Width runs from 1 to 5 and height from 1 to 4. Fixed cards stay two columns wide and one row high. The app resolves overlaps and returns the saved positions.
+
+`eye_setWidgets` replaces a complete `today` or `live` layout. Entries use `page:id:widthxheight:column:row`. Include the previous array as `expectedLayout` and the proposed array as `layout`. Carry Progress entries forward when replacing Today.
+
+## Control the timer
+
+`eye_focusTimer` accepts `status`, `start`, `pause`, `resume` and `reset`. Read the current interval before changing it. A timer pause leaves camera tracking alone.
+
+```sh
+"$EYE" --cli focusTimer '{"command":"status"}'
+```
+
+## Recover from an error
+
+CLI responses include `version` set to 1 and either `result` or `error`. A CLI error also returns a nonzero exit status.
+
+<AccordionGroup>
+  <Accordion title="unavailable">
+    Check that Eye is running, Local automation is enabled and the client runs as the same Mac user.
+  </Accordion>
+  <Accordion title="readOnly">
+    The request needs **Allow local changes**. Confirm the intended change before enabling it.
+  </Accordion>
+  <Accordion title="invalidRequest">
+    Compare the argument object with the installed schema. Check required keys, ranges and the page allowed for a widget.
+  </Accordion>
+  <Accordion title="conflict">
+    Another edit changed the widget layout. Read it again, preserve the other changes and rebuild your proposal.
+  </Accordion>
+  <Accordion title="timedOut">
+    Read the affected state before retrying. A write can finish before a reply reaches the client. If you cannot confirm the state, stop.
+  </Accordion>
+</AccordionGroup>

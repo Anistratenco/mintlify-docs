@@ -1,33 +1,50 @@
 ---
 title: Eye local automation
-description: Control tracking and dashboard widgets from a terminal or MCP client.
+description: Connect a local agent or terminal to Eye, check permissions and make a change you can verify.
+icon: terminal
 ---
 
-Use a local agent to arrange Today, set a focus timer or change a display profile. Eye must be running on the same Mac.
+Eye must be running on the same Mac and under the same macOS account as the client. Start with read access. You can inspect the widget catalog and tracking rules before allowing a change.
 
 ## Copy prompt for my agent
 
-After [connecting Eye](#connect), copy this prompt into your agent. Replace Breathe with the widget you want. Your agent may send tool results to its provider. Check its privacy settings first.
+[Connect Eye](#connect) first. Copy this prompt into your agent and replace Breathe with a widget you want. A connected agent may send tool results to its provider. Review its data settings before granting access.
 
 ```text Copy prompt for my agent
 Use the Eye tools on this Mac to add Breathe to Today.
-Check the widget catalog and my current layout first.
-If Breathe is already there, leave it in place.
-Otherwise, show me where it will fit and ask before making changes.
-Leave my other widgets, tracking and permissions alone.
-If a tool is unavailable or changes are disabled, stop and tell me.
-After adding the widget, verify the layout and tell me what changed.
+Read eye_widgets and find Breathe in the catalog.
+If it is already on Today, leave the layout alone.
+Otherwise, show me where it will fit and ask before changing anything.
+Use eye_editWidget with the current today array as expectedLayout.
+Preserve the other widgets, including Progress, and leave tracking alone.
+If a tool is missing, permission is denied or the layout changes, stop and tell me.
+Read eye_widgets again and tell me where the widget landed.
 ```
 
 ## Connect
 
-In Eye, enable **Developer Mode** under **General**, then **Local automation** under **Developer**. Enable **Allow local changes** to permit writes. The running Eye app checks permissions for each request. The same macOS account runs the client. Saved personal aggregates can be read. Camera images, face geometry, guest data, expression history, and location stay outside the API.
+Turn on **Settings → General → Developer Mode**, then **Developer → Local automation**. Leave **Allow local changes** off while checking the connection. Local programs running as your Mac user can now read personal aggregates. Camera images, face geometry and expression history stay outside the API.
+
+### Connect an MCP client
+
+For a client that accepts an `mcpServers` object, merge this entry into its configuration. Use the path to your installed copy of Eye. The client starts a local process over standard input and output.
 
 ```json
-{"mcpServers":{"eye":{"command":"/Applications/Eye.app/Contents/MacOS/Eye","args":["--mcp"]}}}
+{
+  "mcpServers": {
+    "eye": {
+      "command": "/Applications/Eye.app/Contents/MacOS/Eye",
+      "args": ["--mcp"]
+    }
+  }
+}
 ```
 
-MCP uses stdio. Discover the tools through `tools/list`. Eye supports discovery in 2026-07-28 and the initialize handshake in 2025-11-25 and 2025-06-18. A tool name is its CLI operation with the `eye_` prefix. Results include the same JSON envelope in structured and text forms.
+Discover tools with `tools/list`. Call `eye_status` with `{}` to confirm the running app can answer. Finding the tools alone only confirms that the executable understands them.
+
+### Connect a terminal
+
+Run these commands in one terminal session. The examples below reuse the `EYE` variable.
 
 ```sh
 EYE=/Applications/Eye.app/Contents/MacOS/Eye
@@ -36,48 +53,64 @@ EYE=/Applications/Eye.app/Contents/MacOS/Eye
 "$EYE" --cli apiUsage
 ```
 
-Call either transport with a JSON object. The envelope has `version: 1` and either `result` or `error`. CLI errors exit nonzero. `unavailable` means check that Eye is running and local automation is enabled. `readOnly` means writes need the separate setting. For a timed out mutation, read the current state before retrying. `apiUsage` counts calls and refused writes by operation since this app launch, without request arguments.
+A successful response contains `result`. If you see `error`, [check the error name](/automation-reference#recover-from-an-error). Turn on **Allow local changes** only for a write you intend to make. Your client may also ask for approval.
 
 ## Pause tracking tomorrow from 18:00 to 19:00
+
+First read the schedule and check your Mac’s local time zone. Eye saves one pause window across restarts. Scheduling another replaces it. If `pauseWindow` already exists, decide whether to keep it before continuing.
+
+```sh
+"$EYE" --cli trackingSchedule
+```
+
+The following macOS commands schedule tomorrow’s pause. Confirm the returned start and end in the saved schedule.
 
 ```sh
 start=$(date -v+1d -v18H -v0M -v0S +%s)
 end=$(date -v+1d -v19H -v0M -v0S +%s)
 "$EYE" --cli tracking "{\"command\":\"schedulePause\",\"pauseWindow\":{\"start\":$start,\"end\":$end}}"
-"$EYE" --cli status
+"$EYE" --cli trackingSchedule
 ```
 
-Resolve the requested time and timezone before calling. The window is start inclusive and end exclusive in UNIX seconds. One window is saved across restarts. Scheduling again replaces it. At the end, regular power and weekly rules resume. `cancelScheduledPause` clears the window. `resume` clears the manual pause. `trackingSchedule` reads the saved rules, and `setTrackingSchedule` replaces the full object returned by it.
-
-## Safely pause tracking for an app upgrade
-
-This workflow uses the installed Eye executable as a local stdio server on the same Mac and macOS account as the running app. It does not open a port, work from a Windows or cloud client, or give the client permission to quit or replace the app. For Codex CLI, an optional project-level configuration can start with read-only schedule discovery:
-
-```toml
-[mcp_servers.eye]
-command = "/Applications/Eye.app/Contents/MacOS/Eye"
-args = ["--mcp"]
-enabled_tools = ["eye_trackingSchedule"]
-```
-
-If the upgrade needs a write, explicitly add `eye_setTrackingSchedule` to `enabled_tools` and set `default_tools_approval_mode = "prompt"` in this server entry. Codex approval is separate from Eye’s **Allow local changes** switch; neither grants the other.
-
-1. Discover the actual schemas with MCP `tools/list` or CLI `--cli tools`. With local automation enabled but writes still off, call `eye_trackingSchedule` with an empty object, or run `"$EYE" --cli trackingSchedule`. Save the complete schedule object from the result privately. Keep it separate from the versioned response envelope. If the app or tools are unavailable, stop; a timeout or a refused write does not establish a safe state.
-2. Copy that full schedule object. Change only `acAllowed` and `batteryAllowed` to `false`, preserving all other rules and values. Read once more immediately before writing; if the live rules differ from your saved baseline, stop and reconcile. Enable **Allow local changes** only for the authorized write. Pass the copy as the value of the top-level `trackingSchedule` argument to `eye_setTrackingSchedule`. For CLI, save that full wrapped JSON object as `blocked-arguments.json` and run `"$EYE" --cli setTrackingSchedule "$(cat blocked-arguments.json)"`. Do not send only the two flags: this operation replaces the full schedule.
-3. Re-read the full schedule and verify it matches the blocked copy. A helper-launched Eye instance can exit after saving both flags as `false`, before the CLI or MCP reply arrives. A lost reply is not a reason to retry. Once that instance has exited, open Eye normally; if the blocked rules were saved, it stays open without starting the camera. Verify that the full schedule matches the blocked copy before quitting normally and swapping the app. The ordinary in-app **Pause** is not equivalent: it pauses the running app but is not the helper's power eligibility rule. With both power flags off, the helper's schedule cannot start tracking on either power source. The user should quit Eye normally and perform only the supported app replacement, without changing the helper, its registration, or stored data. The quit and app-only swap are separate from CLI/MCP. Do not proceed if readback fails or if the supported replacement cannot be verified.
-4. After relaunch, restart the MCP stdio client so it starts the executable from the current build. Discover the tools again and read the schedule. Restore the exact saved schedule through the same wrapper only if the current full object still equals the blocked copy. If it differs, do not overwrite the new rules; resolve the difference first. Re-read to verify the restoration, then disable **Allow local changes** if it was off before. If the replacement fails, use the supported app recovery path; don't delete the saved rules or try to repair the helper via MCP. After any timed-out mutation, read and compare state before retrying. These checks do not make the schedule write atomic against another client; avoid concurrent edits.
+The pause begins at 18:00 and ends at 19:00. Normal [tracking rules](/schedules) still apply afterward. To cancel this window, use `cancelScheduledPause`. The `resume` command clears only a manual pause.
 
 ## Add, resize and move a Today widget
 
+Read `widgets` and check `result.catalog` for the widget ID, allowed page and size. For the example below, confirm that `hydration` is available on Today. Save the full `result.today` array privately as `today.json`, including the Progress entries.
+
 ```sh
-"$EYE" --cli widgets
-"$EYE" --cli editWidget '{"command":"add","section":"today","widgetID":"hydration"}'
-"$EYE" --cli editWidget '{"command":"place","section":"today","widgetID":"hydration","placement":{"width":2,"height":2,"column":0,"row":2}}'
 "$EYE" --cli widgets
 ```
 
-Resolve a requested name against `catalog` in the widgets result. `add` can include a placement. `place` edits an existing card. Supply only the dimensions or coordinates that should change. The native grid resolves collisions. The returned layouts show where every card landed. Columns and rows start at zero. The grid has five columns, at most 100 rows and at most four rows per card. Fixed cards stay at two by one.
+To add an absent widget and place it in one request, use the saved array as the expected layout. The example requests a square two columns wide in the first column and third row.
 
-Use `setWidgets` for atomic batch changes. Entries use `page:id:widthxheight:column:row`. The `today` layout includes Progress, so carry its entries forward unless changing them on purpose. Pass the previously read layout as `expectedLayout` for either write operation. On `conflict`, read again and recompute the edits.
+```sh
+"$EYE" --cli editWidget "{\"command\":\"add\",\"section\":\"today\",\"widgetID\":\"hydration\",\"placement\":{\"width\":2,\"height\":2,\"column\":0,\"row\":2},\"expectedLayout\":$(cat today.json)}"
+"$EYE" --cli widgets
+```
 
-Use `tools` or MCP discovery for `focusTimer`, `displayProfiles`, `setDisplayProfile`, `displaySchedule`, `setDisplaySchedule`, and `statistics`.
+For an existing card, use `place` with a fresh layout and only the fields you want to change. Check neighboring positions after the grid resolves overlaps. On `conflict`, stop and review the new layout. Turn off write access when finished.
+
+## Safely pause tracking for an app upgrade
+
+For ordinary updates use [Settings → Updates](/account-and-updates#check-for-updates). If an administrator must keep tracking off across an app replacement, a manual pause alone does not change the startup helper’s power rules.
+
+### Save the original rules
+
+Read `trackingSchedule` and save its entire `result` object privately. Make a copy and change only `acAllowed` and `batteryAllowed` to `false`. Keep all hours, pause windows and version fields. Read again immediately before writing. Stop if the rules have changed. Avoid concurrent edits because a schedule replacement has no conflict check.
+
+### Verify the blocked schedule
+
+Wrap the complete modified object in the `trackingSchedule` argument and save that wrapper as `blocked-arguments.json`. This replaces the whole schedule.
+
+```sh
+"$EYE" --cli setTrackingSchedule "$(cat blocked-arguments.json)"
+```
+
+A copy started by the helper may exit after saving the flags and before returning a reply. If it exits, open Eye normally. Read `trackingSchedule` and compare the full object with the blocked copy. A missing reply cannot confirm success. Stop if you cannot verify the saved rules.
+
+### Restore after replacement
+
+Quit Eye normally and use the supported update path. The API cannot quit or replace Eye. Leave the helper registration and saved data intact.
+
+After relaunch, restart the MCP client, rediscover the tools and read the schedule. Restore the original object through the same wrapper only if the current object still matches the blocked copy. Read it back and verify every field. Return write access to its prior setting. If the replacement fails, keep your saved rules and [contact support](https://geteye.app/contact/).

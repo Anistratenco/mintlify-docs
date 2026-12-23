@@ -1,0 +1,29 @@
+---
+title: Tracking hours and pauses
+description: Set power rules and weekly hours, handle a shift across midnight and see why tracking has not resumed.
+icon: clock
+---
+
+Eye checks the current power source and your allowed hours together. A pause takes priority over both. Passing these checks still requires [camera access](/camera).
+
+## Choose power sources
+
+Open **Settings → General → When to track**. The default is **On AC power** only. Enable **On battery** to keep tracking after you unplug. The initial minimum is 20%. At a 20% minimum, 20% qualifies and 19% does not.
+
+If you disable both power sources, no time slot can start tracking. If Eye needs a battery reading and cannot get one, tracking waits.
+
+## Set working hours
+
+**Limit to certain hours** starts off. Turning it on brings the weekly hours into effect. The initial range is 09:00 to 18:00 on all seven days. Select your days, adjust the times and choose **Apply**. If **Reload rules** appears after another edit, reload the saved version before making your change again.
+
+Eye uses your Mac’s local time. A Monday range from 22:00 to 02:00 includes Tuesday at 01:59 even if Tuesday has no separate shift. At 02:00 that range ends. Choose **All day** for a full day. Matching start and end times do not create a full day.
+
+## Pause once
+
+In **General**, set **Pause duration** and choose **Pause now**. Choose **Until I resume** for an open ended pause. Resuming clears the manual pause. A [scheduled pause](/local-automation) can still keep tracking off.
+
+For example, if you pause for 30 minutes at 17:45 and your hours end at 18:00, Eye stays off at 18:15. It can start again at the next allowed time.
+
+## Keep tracking during quiet hours
+
+To keep measuring while you work without a cue, adjust **Settings → Reminders → Reminder schedule**. Changing [reminder hours](/reminders) leaves the tracking rules intact.

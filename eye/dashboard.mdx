@@ -1,21 +1,33 @@
 ---
 title: Today, Live and trends
-description: Understand blink count, rate, tracking coverage and the limits of personal estimates.
+description: Calculate blink rate and tracking coverage, interpret gaps and compare work sessions.
 icon: chart-line
 ---
 
 ## Today
 
-**Blinks today** counts recognized blinks over the usable tracking Eye saved today. **Blink rate** expresses observed blinks per tracked minute. A daily rate needs at least 30 seconds of tracking. **Tracking coverage** is the share of the active Mac time Eye recorded today that had usable eye tracking. For example, 15 tracked minutes during 60 recorded active minutes gives 25% coverage. Eye measures active time while it runs.
+**Blinks today** counts accepted blinks. **Blink rate** divides that count by usable tracked minutes. The daily rate needs at least 30 seconds of tracking. If Eye counts 180 blinks in 12 tracked minutes, the rate is 15 blinks per minute.
 
-A zero is a measured value. A dash or gap means the required observations are missing or too short. Check coverage before comparing two days. A lower count can simply mean Eye observed a smaller part of the day.
+**Tracking coverage** asks how much of your recorded active Mac time also had usable personal tracking. Coverage needs 30 seconds of recorded active time. Suppose Eye measured 60 active minutes and could follow your eyes for 15 of those minutes. Coverage is 25%. Tracking while you are away from the keyboard does not automatically add to that overlap.
+
+A zero means Eye measured a value of zero. A gap or dash means there was too little usable data. Pausing Eye also pauses active time measurement, so coverage describes the time Eye observed while running.
 
 ## Live
 
-Use **Live** to see what Eye is observing now. Eye opening shows readings for the left and right eyes. A blink can appear as a brief drop. A gap can mean tracking was unavailable. Camera and measurement widgets help distinguish a live camera, usable observations and the timing of delivery. Head movement requires usable pose readings over time.
+Watch **Eye opening** while you blink. The two readings follow the left and right eyelids. A brief drop followed by a return to the earlier level shows movement. A gap in the lines means there was no usable reading for that part of the chart.
+
+Use **Head angles** while changing screens. If you see the angle change as expected but receive a cue too quickly, adjust [Hold before reminding](/reminders#adjust-a-posture-cue). If both readings disappear, [check camera framing](/camera#read-the-tracking-state).
 
 ## Longer views
 
-Use the history charts to compare rate, tracked time and daily totals over their selected range. **Eye health** compares today’s blink rate with your personal reference. **Eye stress** uses recent blink rate and time between blinks and needs at least 15 seconds of tracking in the last minute. **Eye strain** weighs the last 30 minutes toward recent activity. **Longevity** summarizes blink consistency across tracked time. These are Eye’s estimates of blink habits. Use them to compare your own observations, never for clinical decisions.
+Compare coverage and tracked minutes before comparing totals. For example, 300 blinks in 20 minutes and 600 in 40 minutes both average 15 per minute. The second count doubled because Eye observed twice as much time.
 
-With **Expression estimates** enabled, expression history shows an estimate of visible facial expressions. It cannot establish how someone feels. The shared viewing session is excluded.
+For the recent blink baseline, Eye looks at the six days before today. It skips days with less than 30 seconds of tracking and needs at least five minutes in total. It divides all qualifying blinks by all qualifying minutes, so a short day carries less weight.
+
+The shape of the day matters too. A cluster of blinks after a long gap can leave the average unchanged while raising **Eye stress**. [See what each score uses](/scores).
+
+## Work sessions
+
+A session rate can appear after 15 measured seconds, before the daily rate is ready. Eye groups recorded activity into sessions. A gap of 15 minutes or more separates two sessions. Midnight can divide the daily totals while the work session continues across both dates.
+
+A session can have more tracked time than usable head angle or lighting data. Eye averages each reading over the time it could measure that signal. A personal effort rating stays separate from the measured scores.

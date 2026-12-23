@@ -1,13 +1,51 @@
 ---
 title: Privacy and history
-description: See what Eye keeps on your Mac and how to export or delete it.
+description: Check what Eye records, what an export includes and which files remain after you delete history.
 icon: shield
 ---
 
-During ordinary tracking, Eye processes camera frames on your Mac without saving camera video or uploading frames or statistics. Live face geometry and individual expression estimates stay in memory. The app saves daily summaries locally, including blink counts, tracked time, closures, lighting and measured head movement. Eye records active Mac time without retaining the input events used to measure it.
+Ordinary tracking processes frames on your Mac without saving video. To stop both camera tracking and active time measurement, choose **Settings → General → Pause now**. To prevent camera access until you grant it again, turn off Eye in **System Settings → Privacy & Security → Camera**.
 
-**Expression estimates** is optional. When enabled, Eye keeps minute averages for the primary viewer on this Mac for up to 32 days. Watch Together sessions are excluded. In signed builds, the desktop widgets receive a local snapshot through the macOS App Group. They do not receive video.
+## Daily history
 
-In **Settings → History**, use **Export history…** for a copy of the daily statistics. The export excludes Emotion History. Use **Delete history…** and confirm to clear daily history, Emotion History, current summaries and the shared widget snapshot. Eye keeps your preferences, exported files, recovery copies and diagnostic files. To stop collecting new measurements, pause tracking or revoke camera access in macOS.
+Eye saves blink counts, tracked time, eye opening and closure summaries, lighting, measured head movement and [score summaries](/scores). It records active Mac time and how much of that time had usable tracking. The input events used to measure activity are discarded.
 
-Microphone access is used for the reminder sound recorder when you choose **Record**. Saving or exporting a recording is a separate action from ordinary tracking. Update checks request release information. When you use account access, the sign-in and subscription service makes its own network requests. See the full [Eye privacy notice](https://geteye.app/privacy/).
+Daily history stays on your Mac until you delete it. Eye also learns reference counts and neutral eye opening for each camera.
+
+## Expression estimates
+
+In **Settings → General → Tracking**, choose whether to enable **Expression estimates**. The estimates describe visible facial movements. They cannot tell how you feel.
+
+Live face geometry and individual estimates stay in memory. When enabled, **Emotion History** keeps minute averages for the primary viewer locally for up to 32 days. [Watch Together](/watch-together) sessions are excluded.
+
+**Live Emotion reset prompts** can offer a pause after a sustained estimate. They require expression estimates and can appear at most once every 30 minutes.
+
+## Camera recordings
+
+<Warning>
+  Before sharing your screen or camera space, check **Settings → Developer** if you use Developer Mode. A recording can include everyone in view.
+</Warning>
+
+**Camera recording** makes **Record** available in Live. Starting a recording saves up to two minutes of silent video with tracking data and markers.
+
+**45 minute replay history** continuously saves recent silent clips and tracking logs locally while tracking. Eye expires clips after 45 minutes while running and checks again at launch. Turning this setting off clears its buffer.
+
+**45 minute developer trace** keeps recent timing, tracking and menu diagnostics without audio or video. Turning it off clears the trace.
+
+The **Record** button in [Reminder sounds](/reminders#pick-another-cue) uses the microphone for a different purpose. It records up to eight seconds of audio for a reminder you choose.
+
+## Desktop widgets
+
+In supported builds, Eye shares a local snapshot with its macOS widgets. It can include daily activity, score estimates, blink trends, hydration totals and focus timing. Camera frames, face geometry and expression readings stay out of the snapshot.
+
+## Export or delete history
+
+Use **Settings → History → Export history…** and choose a file. The export includes daily statistics and score summaries. It leaves out Emotion History and learned camera references, so it cannot restore everything Eye learned.
+
+**Delete history…** asks for confirmation. It clears active daily history, learned score references, Emotion History, current summaries and the desktop widget snapshot. Preferences, exported files, recovery copies and diagnostic files remain. If you also want the replay buffer cleared, turn off **45 minute replay history** separately.
+
+## What can leave the Mac
+
+Account checks send access requests and update checks request version information. Neither includes camera frames or tracking history. Stripe handles checkout in the browser.
+
+[Local automation](/local-automation) can give another program access to personal statistics. Check where that program sends its results before connecting it. Read the [Eye privacy notice](https://geteye.app/privacy/) for details about the website and account services.

@@ -1,0 +1,29 @@
+---
+title: How Eye scores work
+description: Understand the five estimates, their time windows and the difference between an unavailable score and zero.
+icon: chart-line
+---
+
+Eye calculates five experimental estimates on a scale from 0 to 100. Start with [tracking coverage](/dashboard#today) and the amount of usable data. The scores describe patterns in the camera readings. They cannot diagnose an eye condition, measure how you feel or predict your lifespan.
+
+## Blink gaps and eye opening
+
+**Eye stress** rises with long gaps between blinks. Recent gaps have the most influence. Two minutes with the same number of blinks can look different if one includes a long stretch without a blink.
+
+**Eye strain** responds to sustained narrowing or uneven opening of the eyes. A brief blink and a sustained change in opening have different effects. Eye learns a reference for each camera locally. If a reading changes after you switch cameras, check the left and right traces in Live.
+
+## Eye health
+
+The calculation gives blink gaps 35% of the weight and eye strain 65%. With stress at 40 and strain at 20, the target is 73. The gap contribution is 14 points and the strain contribution is 13, leaving 73 out of 100.
+
+The displayed value moves toward that target over time. It can fall faster than it recovers, especially after heavy use. A single blink can clear a reminder while the score is still recovering.
+
+## Eye load
+
+**Eye load** accumulates the effects of blink gaps and sustained eye effort over a rolling 24 hours. The window moves throughout the day. Yesterday evening’s readings can still count this morning and drop out this evening.
+
+## Longevity
+
+**Longevity** summarizes Eye health over up to 28 days. A day from one week ago carries half the weight of today when both have enough measurements. The time contribution reaches its full weight at 20 measured minutes. A day with 10 measured minutes gets half that contribution.
+
+A missing day supplies no measured score. If the app shows a gap or the [local API](/automation-reference) returns `null`, leave the value missing when calculating your own averages.

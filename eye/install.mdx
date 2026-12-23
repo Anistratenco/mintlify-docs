@@ -1,25 +1,31 @@
 ---
 title: Install Eye for Mac
-description: Choose a Mac installer, launch Eye and confirm your first tracked blink.
+description: Check which installer fits your Mac, open Eye and confirm the camera can follow a blink.
 icon: download
 ---
 
 ## Install
 
 <Steps>
-  <Step title="Choose your installer">
-    Open [Eye for Mac](https://geteye.app/download/). In the **Apple menu → About This Mac**, an Apple **Chip** means you need the Apple silicon build. An Intel **Processor** means you need the Intel build. Check the macOS requirement next to the installer. If no installer appears, public downloads are closed.
+  <Step title="Check availability">
+    Open [Eye downloads](https://geteye.app/download/). If the page shows a release date without an installer, downloads are still closed. You can check [account access](/account-and-updates) separately.
   </Step>
-  <Step title="Move Eye to Applications">
-    In **Downloads**, double-click the `.dmg` and drag **Eye** into **Applications**.
+  <Step title="Match the installer to your Mac">
+    Open **Apple menu → About This Mac**. For an Apple **Chip**, choose Apple silicon. For an Intel **Processor**, choose Intel. Check that the listing supports your version of macOS before downloading.
   </Step>
-  <Step title="Open Eye">
-    Launch Eye from **Applications**. If macOS shows a warning you don’t recognize, check the download instructions or [contact support](https://geteye.app/contact/).
+  <Step title="Open Eye from Applications">
+    Open the downloaded `.dmg` and drag **Eye** to **Applications**. Launch that copy. If macOS blocks it, keep the warning intact and [send the exact wording to support](https://geteye.app/contact/).
   </Step>
 </Steps>
 
 ## Confirm tracking
 
-Open Eye from the menu bar. Give Eye camera access when you’re ready, then open **Live** with your face comfortably in view. Wait for a usable reading and blink naturally. Check for a corresponding change in Live. Your daily blink rate needs some usable tracking time before it appears in Today.
+Connect your Mac to power for the first check. Eye’s default rules allow tracking on AC power and leave it off on battery.
 
-If your build offers **Settings → General → Account**, see [Account and updates](/account-and-updates) for sign-in and access. To keep the camera off for now, use **Pause now** in General or leave the permission disabled. [Set up the camera](/camera) covers both paths.
+Open Eye from the menu bar, allow camera access when prompted and select **Live**. With both eyes in view, blink naturally. Look for a brief drop in **Eye opening** followed by a return to your usual level.
+
+Open **Today** after at least 30 seconds of usable tracking to check your daily rate. If Live stays blank, [check the camera](/camera). For a laptop you often unplug, [set a battery rule](/schedules).
+
+## Keep the camera off
+
+You can leave camera permission off while you explore settings. If tracking has started, open **Settings → General**, set **Pause duration** to **Until I resume** and choose **Pause now**.

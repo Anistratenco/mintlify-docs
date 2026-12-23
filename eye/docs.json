@@ -15,7 +15,8 @@
         "pages": [
           "index",
           "install",
-          "camera"
+          "camera",
+          "schedules"
         ]
       },
       {
@@ -24,6 +25,7 @@
           "reminders",
           "watch-together",
           "dashboard",
+          "scores",
           "widgets",
           "focus-and-breaks",
           "display"
@@ -40,7 +42,8 @@
       {
         "group": "Automation",
         "pages": [
-          "local-automation"
+          "local-automation",
+          "automation-reference"
         ]
       }
     ]
@@ -77,7 +80,7 @@
   "fonts": {
     "family": "Inter"
   },
-  "description": "Set up Eye for Mac. Learn how blink tracking, reminders, widgets, display profiles and local automation work.",
+  "description": "Set up Eye for Mac, choose blink and posture reminders, understand your scores and control local tracking data.",
   "seo": {
     "metatags": {
       "canonical": "https://docs.geteye.app"

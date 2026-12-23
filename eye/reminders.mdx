@@ -1,28 +1,35 @@
 ---
-title: Blink and movement reminders
-description: Set when Eye prompts you, what it does and when the screen returns to normal.
+title: Blink and posture reminders
+description: Set a blink cue, adjust the angle and duration for a posture reminder, or schedule a screen break.
 icon: bell
 ---
 
 ## Set up a blink reminder
 
-<Steps>
-  <Step title="Choose one cue">
-    Open **Settings → Reminders → Screen reminders**. Turn on **Dim screen** and set **Time without blinking**. Start with a low **Dim level** so you can keep reading when the cue appears.
-  </Step>
-  <Step title="Preview the fade">
-    Set **Fade color** and **Dim fade time**, then choose **Preview**. Leave the preview and open **Live** to confirm that Eye can track a blink during normal use.
-  </Step>
-</Steps>
+Open **Settings → Reminders → Screen reminders** and turn on **Dim screen**. Set **Time without blinking** between 3 and 30 seconds. This is the gap Eye watches for. A blink starts a new interval.
 
-The reminder needs usable tracking and a schedule that allows delivery. When Eye accepts a blink that satisfies a visible full screen or split reminder, the affected overlay clears immediately. Tracking loss, a manual clear and a timeout follow the regular fade. If the overlay fades instead of clearing on a blink, open **Live** and check whether Eye still sees both eyes and registers the blink.
+Start with a low **Dim level**. Choose **Fade color** and **Dim fade time**, then select **Preview** while looking at a page you normally read. If the transition feels abrupt, increase the fade time. If it obscures the text, lower the dim level.
+
+Leave Preview and open **Live** to check a natural blink. During a real reminder, an accepted blink from the viewer receiving the cue clears it immediately. A timeout, loss of tracking or manual dismissal uses the regular fade. For two viewers, [set up Watch Together](/watch-together).
 
 ## Pick another cue
 
-**Reminder sounds** lets you choose the sound and volume. With **Record**, Eye asks for microphone access and can record up to eight seconds for a local reminder sound. Cancel discards the temporary recording. In **Haptics**, choose whether you want a tap on a detected blink, when a blink is due or with particular notifications. **Blink notifications** use macOS delivery and sound settings, including Focus. The app issues at most one blink notification per minute.
+Under **Reminder sounds**, choose a sound and set its volume. **Record** asks for microphone permission and saves up to eight seconds locally. **Cancel** discards the temporary recording.
+
+Open **Settings → Haptics** for a compatible trackpad. A tap on a detected blink confirms what Eye saw. A tap when a blink is due prompts you after a gap. Try one at a time so you can tell which event triggered the tap.
 
 ## Schedule movement and head angle reminders
 
-In **Reminder schedule**, decide when cues should run. These rules affect delivery independently of the tracking schedule. **Movement reminder** counts active Mac use while tracking and reminders are allowed. It stops counting after one minute without input and resets after two minutes, on lock or when you pause tracking. Choose **Break**, **Stand** or **Stretch** as the activity.
+Open **Reminder schedule** to choose when Eye may deliver cues. For example, you can silence reminders during a meeting while [tracking stays on](/schedules#keep-tracking-during-quiet-hours).
 
-**Head angle reminders** let you choose a nod angle, a tilt angle and **Hold before reminding**. The cue reacts to a sustained measured angle. Adjust it for how you sit and position your camera.
+### Adjust a posture cue
+
+Check **Head angles** in Live while you read, type and turn to a second screen. In **Head angle reminders**, adjust **Turn angle** for looking sideways, **Nod angle** for looking up or down and **Tilt angle** for leaning to one side. Each threshold runs from 10° to 60°.
+
+**Hold before reminding** runs from 5 to 120 seconds in steps of 5 seconds. With a 20 second hold, a quick glance at a second screen should pass without a cue. If routine glances trigger reminders, check the measured angle and increase the hold before changing all three thresholds.
+
+### Take a screen break
+
+Under **Notifications**, set **Movement reminder** and choose **Break**, **Stand** or **Stretch**. The interval counts active Mac use while tracking and reminders are allowed. After one minute without input the counter stops advancing. After two minutes it resets. Locking the Mac or pausing tracking also resets it.
+
+For a break at the end of a specific block of work, use the [focus timer](/focus-and-breaks) instead.
